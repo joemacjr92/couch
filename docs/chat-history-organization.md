@@ -65,7 +65,7 @@ Canonical subject: Couch integration for the Monoprice HTP-1 processor.
 
 Keep this separate from the user's Home Theater project “02 HTP-1 Integration,” which concerns the user's Unfolded Circle integration and associated home-theater configuration. Do not mix Couch integration adapter work with the unrelated remote integration repository.
 
-Include Couch-side implementation, SDK usage, protocol/API decisions, tests, packaging, and release history once each source conversation has been checked.
+The partial November 19–20, 2026 implementation, manifest, README, package-install, and connection-test history is in [HTP-1 Integration — Conversation History](history/htp1-integration.md). The document explicitly separates the user's confirmed working controls after repository-managed 0.1.1 installation from the later unresolved connection setup test.
 
 ### 4. Couch WebOS Integration
 
@@ -92,6 +92,7 @@ A November 20, 2026 historical thread included a Fire TV repository path change 
 - [x] Confirm that `docs/chat-history-organization.md` does not already exist on that branch.
 - [x] Record the initial SDK Reference findings and the user's WSL/toolchain constraints.
 - [x] Record the partial Fire TV conversation history and link it from this index.
+- [x] Record the partial Couch HTP-1 adapter history and link it from this index.
 - [ ] Inventory every historical Couch-related ChatGPT conversation and assign it to a canonical group.
 - [ ] Identify duplicate, obsolete, and predecessor conversations; retain useful history under the current group.
 - [ ] Extract technical decisions, constraints, unresolved issues, and handoff notes from each conversation.
