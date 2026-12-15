@@ -19,10 +19,35 @@ This document records how ChatGPT conversations about Couch development are to b
 
 Canonical subject: shared SDK, development tooling, API/reference material, and integration-admission guidance used by the Couch integrations.
 
-Known context to preserve:
-- The shared SDK checkout is used by the sibling Couch integrations.
-- A prior SDK/reference discussion referenced commit `e7fc36cd90faa6d6b2e3e8a733c28a3fed833d81`.
-- Preserve SDK version/toolchain constraints, architecture and packaging requirements, admission tests, and environment-specific issues such as WSL lifecycle/shutdown behavior when verified from the source conversations.
+#### Conversation audit findings
+
+The SDK/reference work is a shared dependency for the Fire TV, HTP-1, and WebOS integrations, not three separately maintained copies of common code.
+
+Known conversation context:
+- Shared WSL workspace was described as `~/couch-dev/{couch-firetv-couch-plugin,couch-integration-htp1,couch-sdk-reference}`.
+- The current shared SDK checkout path was later stated as `~/couch-dev/couch-sdk-reference`.
+- The stated cross-compilation target is `armv7-unknown-linux-musleabihf`.
+- Zig version in the December 15, 2026 discussion: `0.15.2`.
+- A prior SDK/reference discussion referenced commit `e7fc36cd90faa6d6b2e3e8a733c28a3fed833d81`; its current relevance and branch relationship still need verification.
+- Shared build tooling discussed in the earlier WSL work included `tools/arm-cc-env.sh`, `fetch-zig.sh`, and `integrations/build-apk.sh`.
+- The November 19, 2026 WSL validation report described Podman ARMv7, Zig 0.15.2, Rust ARMv7 cross-compilation, a static executable, and APK packaging/signing. That thread reported `couch-integration-firetv-0.1.5-r0.apk` with SHA-256 beginning `e129ec` and ending `b4ba9`; deployment was skipped. Treat these as historical Fire TV build results, not proof of the current SDK environment.
+- Shared admission testing included the scenario `every_pairing_scenario_passes_the_shared_admission_harness`, which was disabled by default.
+- Reported local admission failures involved additional `audio/getStatus` and `audio/getVolume` calls. The precise expected/actual behavior and whether the issue was resolved must be recovered from the source conversation before documenting a fix.
+
+#### Explicit constraints and unresolved points
+
+- On December 15, 2026, the user reported that running `arm-cc-env.sh` or SDK commands could close the WSL terminal. The user explicitly said not to run builds or change the SDK environment while this remained unresolved.
+- Do not run SDK builds, alter the WSL environment, or make toolchain changes as part of this documentation audit.
+- The SDK checkout is shared by Fire TV, HTP-1, and WebOS; avoid duplicating common SDK code or treating the integrations as independent SDK forks.
+- The name/path `couch-sdk-reference` is known, but a matching GitHub repository was not confirmed in the December 15 discussion. Do not assume a public repository URL or create a new repository.
+- The user directed that SDK reference/organization documentation be placed in the main `joemacjr92/couch` repository on `tests-and-docs`. Do not commit these documents to `main` or runtime feature branches.
+
+#### Source conversations identified so far
+
+- November 19, 2026: shared WSL workspace and cross-compilation/build workflow, discussed alongside the Fire TV integration.
+- December 15, 2026: “Couch SDK Reference” project review, covering the shared checkout, Zig/target constraints, admission harness/pairing tests, local admission failures, and WSL terminal-closing restriction.
+
+The conversation inventory is not yet exhaustive. Exact SDK branch/head, current dependency versions, complete admission test inventory, and final resolution of the pairing/audio-call discrepancies remain unverified.
 
 ### 2. Couch Fire TV Integration
 
@@ -65,6 +90,7 @@ A November 20, 2026 historical thread included a Fire TV repository path change 
 - [x] Establish the five canonical Couch groups.
 - [x] Confirm that the `couch` repository's `tests-and-docs` branch is the documentation destination.
 - [x] Confirm that `docs/chat-history-organization.md` does not already exist on that branch.
+- [x] Record the initial SDK Reference findings and the user's WSL/toolchain constraints.
 - [ ] Inventory every historical Couch-related ChatGPT conversation and assign it to a canonical group.
 - [ ] Identify duplicate, obsolete, and predecessor conversations; retain useful history under the current group.
 - [ ] Extract technical decisions, constraints, unresolved issues, and handoff notes from each conversation.
