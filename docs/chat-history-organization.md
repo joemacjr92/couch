@@ -71,7 +71,7 @@ The partial November 19–20, 2026 implementation, manifest, README, package-ins
 
 Canonical subject: Couch integration for LG webOS devices.
 
-Include implementation, connection and authentication behavior, command mapping, device discovery/multi-device behavior, SDK usage, tests, and deployment/release history once source conversations have been checked.
+The partial November 23–25, 2026 implementation, CEC child-input investigation, accepted mute-subscription approach, admission/ARM build results, and preview-feed history are in [WebOS Integration — Conversation History](history/webos-integration.md). PR, signing, live-feed, and physical-device validation outcomes remain explicitly qualified where not verified.
 
 ### 5. CouchOS / FireOS
 
@@ -93,6 +93,7 @@ A November 20, 2026 historical thread included a Fire TV repository path change 
 - [x] Record the initial SDK Reference findings and the user's WSL/toolchain constraints.
 - [x] Record the partial Fire TV conversation history and link it from this index.
 - [x] Record the partial Couch HTP-1 adapter history and link it from this index.
+- [x] Record the partial WebOS integration history and link it from this index.
 - [ ] Inventory every historical Couch-related ChatGPT conversation and assign it to a canonical group.
 - [ ] Identify duplicate, obsolete, and predecessor conversations; retain useful history under the current group.
 - [ ] Extract technical decisions, constraints, unresolved issues, and handoff notes from each conversation.
