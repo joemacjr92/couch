@@ -77,7 +77,7 @@ The partial November 23–25, 2026 implementation, CEC child-input investigation
 
 Canonical subject: CouchOS platform and FireOS-related work that is not specific to the standalone Fire TV integration adapter.
 
-Include platform-level architecture, host/runtime behavior, system services, integration loading, deployment, and cross-integration issues. Keep Fire TV adapter-specific implementation in the Fire TV group and link to it when platform context is shared.
+The limited November 17–18 workspace, early FireOS device, and cross-integration `couch-system serve` observations are recorded in [CouchOS / FireOS — Conversation History](history/couchos-fireos.md). This group still needs a deeper source-conversation and repository audit; do not infer platform internals from adapter-specific or Tesseract discussions.
 
 ## Cross-project context
 
@@ -94,6 +94,7 @@ A November 20, 2026 historical thread included a Fire TV repository path change 
 - [x] Record the partial Fire TV conversation history and link it from this index.
 - [x] Record the partial Couch HTP-1 adapter history and link it from this index.
 - [x] Record the partial WebOS integration history and link it from this index.
+- [x] Record the initial CouchOS / FireOS context and link it from this index.
 - [ ] Inventory every historical Couch-related ChatGPT conversation and assign it to a canonical group.
 - [ ] Identify duplicate, obsolete, and predecessor conversations; retain useful history under the current group.
 - [ ] Extract technical decisions, constraints, unresolved issues, and handoff notes from each conversation.
