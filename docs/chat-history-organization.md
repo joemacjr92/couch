@@ -1,0 +1,76 @@
+# Chat History Organization
+
+Status: initial organization index; historical conversation-by-conversation audit is still in progress.
+
+This document records how ChatGPT conversations about Couch development are to be grouped and where their durable technical context belongs. It is about organizing conversation history, not consolidating GitHub repositories.
+
+## Rules
+
+- Keep the five Couch workstreams below distinct.
+- Preserve useful technical decisions, implementation history, unresolved issues, and handoff context when consolidating conversations.
+- Fold historical or predecessor conversations into the current workstream rather than treating them as separate active projects.
+- Do not delete, merge, rename, or otherwise consolidate GitHub repositories as part of this effort.
+- Store Couch organization and reference documentation on the `tests-and-docs` branch only. Do not commit these materials to `main` or runtime-development branches.
+- The Couch integrations share one SDK checkout; document shared SDK/tooling decisions centrally and link to them from integration-specific notes where appropriate.
+
+## Canonical Couch conversation groups
+
+### 1. Couch SDK Reference
+
+Canonical subject: shared SDK, development tooling, API/reference material, and integration-admission guidance used by the Couch integrations.
+
+Known context to preserve:
+- The shared SDK checkout is used by the sibling Couch integrations.
+- A prior SDK/reference discussion referenced commit `e7fc36cd90faa6d6b2e3e8a733c28a3fed833d81`.
+- Preserve SDK version/toolchain constraints, architecture and packaging requirements, admission tests, and environment-specific issues such as WSL lifecycle/shutdown behavior when verified from the source conversations.
+
+### 2. Couch Fire TV Integration
+
+Canonical repository: `couch-integration-firetv`.
+
+Include:
+- The conversation titled “Couch Fire TV integration project” (November 17, 2026), covering the separate adapter built against the Couch SDK/Echo reference, Fire TV connection and authentication, command mappings, multi-device support, tests, WSL build, and ARM packaging.
+- Fire TV build and deployment conversations, including the reported `couch-integration-firetv-0.1.0-r0.apk` build/signing/install validation.
+- Historical/predecessor material from `couch-firetv-couch-plugin`. This is historical context for the current Fire TV integration, not a separate active chat/project group.
+- Preserve prior README direction: concise and CouchOS-focused; avoid unnecessary local deployment detail; retain relevant compatibility, security, credits, MPL-2.0, and copyright information.
+
+### 3. Couch HTP-1 Integration
+
+Canonical subject: Couch integration for the Monoprice HTP-1 processor.
+
+Keep this separate from the user's Home Theater project “02 HTP-1 Integration,” which concerns the user's Unfolded Circle integration and associated home-theater configuration. Do not mix Couch integration adapter work with the unrelated remote integration repository.
+
+Include Couch-side implementation, SDK usage, protocol/API decisions, tests, packaging, and release history once each source conversation has been checked.
+
+### 4. Couch WebOS Integration
+
+Canonical subject: Couch integration for LG webOS devices.
+
+Include implementation, connection and authentication behavior, command mapping, device discovery/multi-device behavior, SDK usage, tests, and deployment/release history once source conversations have been checked.
+
+### 5. CouchOS / FireOS
+
+Canonical subject: CouchOS platform and FireOS-related work that is not specific to the standalone Fire TV integration adapter.
+
+Include platform-level architecture, host/runtime behavior, system services, integration loading, deployment, and cross-integration issues. Keep Fire TV adapter-specific implementation in the Fire TV group and link to it when platform context is shared.
+
+## Cross-project context
+
+Some conversations cover more than one workstream. For example, a November 18, 2026 discussion reported a live Couch host running `couch-system serve` with both Fire TV and WebOS plugins running, and identified the active runtime slot. Split durable decisions into the relevant canonical project notes and cross-reference the shared host/runtime context rather than duplicating it inconsistently.
+
+A November 20, 2026 historical thread included a Fire TV repository path change and HTP-1 release-workflow discussion. Its contents must be separated by topic during the detailed audit; the fact that topics share a conversation does not make them one project.
+
+## Audit checklist
+
+- [x] Establish the five canonical Couch groups.
+- [x] Confirm that the `couch` repository's `tests-and-docs` branch is the documentation destination.
+- [x] Confirm that `docs/chat-history-organization.md` does not already exist on that branch.
+- [ ] Inventory every historical Couch-related ChatGPT conversation and assign it to a canonical group.
+- [ ] Identify duplicate, obsolete, and predecessor conversations; retain useful history under the current group.
+- [ ] Extract technical decisions, constraints, unresolved issues, and handoff notes from each conversation.
+- [ ] Add or update the relevant project documentation on `tests-and-docs` only.
+- [ ] Review the final index for missing conversations and cross-project references.
+
+## Scope boundary
+
+This document covers Couch-related ChatGPT conversation organization. The separate Home Theater workstreams remain associated with their own repositories and are not part of the Couch documentation set. General discussion and personal/miscellaneous material remain in Musings.
