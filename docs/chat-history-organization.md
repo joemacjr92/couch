@@ -53,11 +53,11 @@ The conversation inventory is not yet exhaustive. Exact SDK branch/head, current
 
 Canonical repository: `couch-integration-firetv`.
 
-Include:
-- The conversation titled “Couch Fire TV integration project” (November 17, 2026), covering the separate adapter built against the Couch SDK/Echo reference, Fire TV connection and authentication, command mappings, multi-device support, tests, WSL build, and ARM packaging.
-- Fire TV build and deployment conversations, including the reported `couch-integration-firetv-0.1.0-r0.apk` build/signing/install validation.
-- Historical/predecessor material from `couch-firetv-couch-plugin`. This is historical context for the current Fire TV integration, not a separate active chat/project group.
-- Preserve prior README direction: concise and CouchOS-focused; avoid unnecessary local deployment detail; retain relevant compatibility, security, credits, MPL-2.0, and copyright information.
+The predecessor repository `couch-firetv-couch-plugin` is historical material for this same workstream, not a separate active project. Its repository was renamed/moved into the current integration repository; do not delete or merge repositories as part of chat organization.
+
+The detailed partial history, including the November 17–20, 2026 path transitions, admission/build/package results, signing conventions, deployment constraints, and unresolved questions, is in [Fire TV Integration — Conversation History](history/firetv-integration.md).
+
+Known audit boundary: exact pairing/authentication behavior, command mapping, multi-device behavior, later PR/release outcomes, and physical-device validation still need source-level verification. Build and signing results must not be described as successful deployment.
 
 ### 3. Couch HTP-1 Integration
 
@@ -91,6 +91,7 @@ A November 20, 2026 historical thread included a Fire TV repository path change 
 - [x] Confirm that the `couch` repository's `tests-and-docs` branch is the documentation destination.
 - [x] Confirm that `docs/chat-history-organization.md` does not already exist on that branch.
 - [x] Record the initial SDK Reference findings and the user's WSL/toolchain constraints.
+- [x] Record the partial Fire TV conversation history and link it from this index.
 - [ ] Inventory every historical Couch-related ChatGPT conversation and assign it to a canonical group.
 - [ ] Identify duplicate, obsolete, and predecessor conversations; retain useful history under the current group.
 - [ ] Extract technical decisions, constraints, unresolved issues, and handoff notes from each conversation.
